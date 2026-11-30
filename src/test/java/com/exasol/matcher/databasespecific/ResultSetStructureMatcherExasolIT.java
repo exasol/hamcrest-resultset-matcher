@@ -36,6 +36,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("DROP TABLE TEST.T");
     }
 
+    // [itest->dsn~read-temporal-cells-with-calendar~1]
     @Test
     void testMatchTimestampWithCalendar() {
         execute("CREATE TABLE TEST.T(COL1 TIMESTAMP)");
@@ -50,6 +51,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
     // Testing without calendar is dangerous, because while you might assume you are testing a bare timestamp, Java
     // actually adds the client calendar. This way match results are not guaranteed. This is why we only ensure that
     // no exception falls here.
+    // [itest->dsn~read-temporal-cells-with-default-calendar~1]
     @Test
     void testMatchTimestampWithoutCalendar() throws SQLException {
         execute("CREATE TABLE TEST.T(COL1 TIMESTAMP)");
@@ -59,6 +61,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         }
     }
 
+    // [itest->dsn~read-temporal-cells-with-calendar~1]
     @Test
     void testMatchDateWithCalendar() {
         execute("CREATE TABLE TEST.T(COL1 DATE)");
@@ -73,6 +76,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
     // Testing without calendar is dangerous, because while you might assume you are testing a bare timestamp, Java
     // actually adds the client calendar. This way match results are not guaranteed. This is why we only ensure that
     // no exception falls here.
+    // [itest->dsn~read-temporal-cells-with-default-calendar~1]
     @Test
     void testMatchDateWithoutCalendar() throws SQLException {
         execute("CREATE TABLE TEST.T(COL1 DATE)");

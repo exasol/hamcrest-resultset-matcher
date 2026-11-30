@@ -36,6 +36,7 @@ public final class ResultSetMatcher extends TypeSafeMatcher<ResultSet> {
         return new ResultSetMatcher(expectedResultSet);
     }
 
+    // [impl->dsn~compare-equal-result-sets~1]
     @Override
     protected boolean matchesSafely(final ResultSet actualResultSet) {
         try {
@@ -47,6 +48,7 @@ public final class ResultSetMatcher extends TypeSafeMatcher<ResultSet> {
         }
     }
 
+    // [impl->dsn~describe-ordered-deviation~1]
     @Override
     protected void describeMismatchSafely(final ResultSet item, final Description mismatchDescription) {
         mismatchDescription.appendText(this.actualDescription);

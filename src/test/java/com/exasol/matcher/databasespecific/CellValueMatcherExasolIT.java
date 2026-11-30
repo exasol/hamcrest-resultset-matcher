@@ -34,11 +34,13 @@ class CellValueMatcherExasolIT extends AbstractCellValueMatcherTest {
         execute("DROP TABLE TEST.T");
     }
 
+    // [itest->dsn~match-strict-cell-types~1]
     @Test
     void testMatchIntegerToJavaInteger() {
         assertTypeStrictMatch("INTEGER", "1001", 1001L);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testMatchFloatToJavaFloatWithDefaultTolerance() {
         assertTypeFuzzyMatch("FLOAT", "2.71", 2.71);

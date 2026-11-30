@@ -24,11 +24,13 @@ import org.junit.jupiter.params.provider.ValueSource;
 @SuppressWarnings("java:S5786") // this class needs to be public since it is a abstract class inherited from different
                                 // packages
 public abstract class AbstractCellValueMatcherTest extends AbstractResultSetMatcherTest {
+    // [itest->dsn~match-strict-cell-types~1]
     @Test
     void testMatchNull() {
         assertTypeStrictMatch("VARCHAR(39)", "NULL", null);
     }
 
+    // [itest->dsn~match-strict-cell-types~1]
     @Test
     void testNotMatchNull() {
         assertThrows(AssertionError.class, () -> assertTypeStrictMatch("VARCHAR(38)", "'test'", null));
@@ -71,101 +73,121 @@ public abstract class AbstractCellValueMatcherTest extends AbstractResultSetMatc
                 () -> assertTypeMatch(columnType, actualValueSql, expectedValue, true));
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalToByteShort() {
         assertTypeFuzzyMatch("DECIMAL(20,0)", "10", (byte) 10);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalToJavaShort() {
         assertTypeFuzzyMatch("DECIMAL(20,0)", "300", (short) 300);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalToJavaInteger() {
         assertTypeFuzzyMatch("DECIMAL(20,0)", "1002", 1002);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalToJavaDouble() {
         assertTypeFuzzyMatch("DECIMAL(20,0)", "300", 300.0);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalToJavaFloat() {
         assertTypeFuzzyMatch("DECIMAL(20,0)", "300", 300.0f);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchUntypicalDecimalToJavaInteger() {
         assertTypeFuzzyMatch("DECIMAL(8,2)", "1002", 1002);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchUntypicalDecimalToJavaLong() {
         assertTypeFuzzyMatch("DECIMAL(8,2)", "1002", 1002L);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchUntypicalDecimalToJavaDouble() {
         assertTypeFuzzyMatch("DECIMAL(8,2)", "1002", 1002.0);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchUntypicalDecimalToJavaBigDecimal() {
         assertTypeFuzzyMatch("DECIMAL(8,2)", "1002", BigDecimal.valueOf(1002));
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchUntypicalDecimalToJavaDoubleBigDecimal() {
         assertTypeFuzzyMatch("DECIMAL(8,2)", "1002", BigDecimal.valueOf(1002.0));
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalToFloat() {
         assertTypeFuzzyMatch("DECIMAL(20,1)", "27.3", 27.3f);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMismatchDecimalToFloat() {
         assertTypeFuzzyMismatch("DECIMAL(20,1)", "27.3", 44.8f);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalToDouble() {
         assertTypeFuzzyMatch("DECIMAL(20,1)", "27.3", 27.3d);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMismatchDecimalToDouble() {
         assertTypeFuzzyMismatch("DECIMAL(20,1)", "27.3", 44.8d);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchDecimalWithFractionToInteger() {
         assertTypeFuzzyMismatch("DECIMAL(20,1)", "27.3", 27);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMismatchDecimalWithFractionToLong() {
         assertTypeFuzzyMismatch("DECIMAL(30,1)", "27.3", 27);
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMismatchDecimalDate() {
         assertTypeFuzzyMismatch("DECIMAL(20,1)", "123456789012345678.0", new Date());
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMatchTwoStrings() {
         assertTypeFuzzyMatch("VARCHAR(40)", "'a'", "a");
     }
 
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMismatchTwoStrings() {
         assertTypeFuzzyMismatch("VARCHAR(40)", "'a'", "b");
     }
 
+    // [itest->dsn~match-cells-with-numeric-tolerance~1]
     @ParameterizedTest
     @ValueSource(strings = { "26.81", "26.83" })
     void testFuzzyMatchDecimalWithTolerance(final String actualValue) {
@@ -173,6 +195,7 @@ public abstract class AbstractCellValueMatcherTest extends AbstractResultSetMatc
                 FuzzyCellMatcher.fuzzilyEqualTo(26.82, BigDecimal.valueOf(0.015)));
     }
 
+    // [itest->dsn~match-cells-with-numeric-tolerance~1]
     @Test
     void testFuzzyMismatchDecimalWithTolerance() {
         final AssertionError exception = assertTypeFuzzyMismatch("DECIMAL(30,3)", "26.81",

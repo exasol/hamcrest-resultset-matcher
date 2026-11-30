@@ -76,6 +76,7 @@ jobs:
         id: enable-testcontainer-reuse,
         run: echo 'testcontainers.reuse.enable=true' > "$HOME/.testcontainers.properties"
       }
+      # [utest->dsn~java-11-compatible-build~1]
       - name: Run Java 11 unit tests
         id: test-java-11-unit
         run: |

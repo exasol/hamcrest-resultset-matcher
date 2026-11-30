@@ -59,6 +59,7 @@ public class ResultSetStructureMatcher extends TypeSafeMatcher<ResultSet> {
     private List<Matcher<?>> wrapExpectedRowInMatchers(final List<Object> expectedRow) {
         final List<Matcher<?>> rowOfMatchers = new ArrayList<>(expectedRow.size());
         for (final Object expectedCellValue : expectedRow) {
+            // [impl->dsn~delegate-nested-cell-matching~1]
             if (expectedCellValue instanceof Matcher<?>) {
                 rowOfMatchers.add(castToMatcher(expectedCellValue));
             } else {
@@ -124,6 +125,7 @@ public class ResultSetStructureMatcher extends TypeSafeMatcher<ResultSet> {
         }
     }
 
+    // [impl->dsn~build-and-match-ordered-rows~1]
     @Override
     protected boolean matchesSafely(final ResultSet resultSet) {
         final boolean columnsOk = matchColumns(resultSet);
@@ -156,6 +158,7 @@ public class ResultSetStructureMatcher extends TypeSafeMatcher<ResultSet> {
         }
     }
 
+    // [impl->dsn~match-unordered-rows-exactly-once~1]
     private boolean matchRowsInAnyOrder(final ResultSet resultSet) {
         boolean ok = true;
         try {
@@ -273,6 +276,7 @@ public class ResultSetStructureMatcher extends TypeSafeMatcher<ResultSet> {
         return true;
     }
 
+    // [impl->dsn~read-temporal-cells-with-calendar~1]
     private Object readCellValue(final ResultSet resultSet, final int columnIndex) throws SQLException {
         final Object value = resultSet.getObject(columnIndex);
         if (value instanceof java.sql.Timestamp) {
@@ -294,6 +298,7 @@ public class ResultSetStructureMatcher extends TypeSafeMatcher<ResultSet> {
         }
     }
 
+    // [impl->dsn~read-temporal-cells-with-default-calendar~1]
     private void displayCalendarWarningIfRequired() {
         if (this.calendar == null && !this.isCalendarWarningDisplayed) {
             displayCalendarWarning();
@@ -392,6 +397,7 @@ public class ResultSetStructureMatcher extends TypeSafeMatcher<ResultSet> {
          * @param tolerance a tolerance value for matching floating point values
          * @return {@code this} for fluent programming
          */
+        // [impl->dsn~match-cells-with-numeric-tolerance~1]
         public Builder withDefaultNumberTolerance(final BigDecimal tolerance) {
             this.tolerance = tolerance;
             return this;

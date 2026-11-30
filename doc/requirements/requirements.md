@@ -142,6 +142,28 @@ Covers:
 
 Needs: scn
 
+### Decode Temporal Values Without a Configured Calendar
+`req~decode-temporal-values-without-configured-calendar~1`
+
+The table matcher reads JDBC `DATE` and `TIMESTAMP` values with the JDBC driver's default calendar when no calendar is configured.
+
+Covers:
+- feat~match-java-tables~1
+
+Needs: scn
+
+### Render Temporal Mismatches in UTC
+`req~render-temporal-mismatches-in-utc~1`
+
+The table matcher renders JDBC date and timestamp values in UTC in mismatch descriptions.
+
+Status: draft
+
+Covers:
+- feat~match-java-tables~1
+
+Needs: scn
+
 ## Acceptance Scenarios
 
 ### Equal Result Sets Match
@@ -255,5 +277,30 @@ Needs: dsn
 
 Covers:
 - req~decode-temporal-values-with-calendar~1
+
+Needs: dsn
+
+### Default Calendar Decodes Temporal Values
+`scn~default-calendar-decodes-temporal-values~1`
+
+**Given** a result set with a JDBC date or timestamp
+**And** no configured calendar
+**When** the table matcher reads the cell
+**Then** the matcher uses the JDBC driver's default calendar
+
+Covers:
+- req~decode-temporal-values-without-configured-calendar~1
+
+Needs: dsn
+
+### Temporal Mismatch Values Use UTC
+`scn~temporal-mismatch-values-use-utc~1`
+
+**Given** a temporal cell value differs from the expected value
+**When** Hamcrest renders the mismatch description
+**Then** the temporal values use UTC notation
+
+Covers:
+- req~render-temporal-mismatches-in-utc~1
 
 Needs: dsn

@@ -79,7 +79,7 @@ Needs: impl, itest
 Covers:
 - scn~type-independent-cell-matching-matches-compatible-values~1
 
-Needs: impl, itest
+Needs: impl, utest, itest
 
 ### Match Safe Numeric Upcasts
 `dsn~match-safe-numeric-upcasts~1`
@@ -115,7 +115,7 @@ Needs: impl, itest
 Covers:
 - scn~custom-value-matchers-match-cells~1
 
-Needs: impl, utest, itest
+Needs: impl, itest
 
 ### Read Temporal Cells With a Calendar
 `dsn~read-temporal-cells-with-calendar~1`
@@ -129,3 +129,32 @@ Covers:
 - scn~calendar-decodes-temporal-values~1
 
 Needs: impl, itest
+
+### Read Temporal Cells With the Default Calendar
+`dsn~read-temporal-cells-with-default-calendar~1`
+
+**Given** no calendar is configured
+**And** a cell is a JDBC date or timestamp
+**When** the structure matcher reads the cell
+**Then** it keeps the JDBC value and logs a calendar warning
+
+Status: draft
+
+Covers:
+- scn~default-calendar-decodes-temporal-values~1
+
+Needs: impl, itest
+
+### Render Temporal Mismatch Values in UTC
+`dsn~render-temporal-mismatch-values-in-utc~1`
+
+**Given** a JDBC date or timestamp appears in a mismatch description
+**When** the cell matcher renders the value
+**Then** it renders the value in UTC
+
+Status: draft
+
+Covers:
+- scn~temporal-mismatch-values-use-utc~1
+
+Needs: impl, utest

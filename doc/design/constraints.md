@@ -21,4 +21,4 @@ Status: draft
 Covers:
 - constr~java-11-library-compatibility~1
 
-Needs: impl, bld, utest
+Needs: bld, utest
