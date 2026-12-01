@@ -38,10 +38,13 @@ public class CellMatcherFactory {
     private static Matcher<Object> buildTypeMatcher(final Object expectedCellValue, final TypeMatchMode typeMatchMode,
             final FuzzyCellMatcher<Object> valueMatcher) {
         switch (typeMatchMode) {
+        // [impl->dsn~match-strict-cell-types~1]
         case STRICT:
             return enhancedAllOf(instanceOf(expectedCellValue.getClass()), valueMatcher);
+        // [impl->dsn~match-safe-numeric-upcasts~1]
         case UPCAST_ONLY:
             return enhancedAllOf(UpcastOnlyCellMatcher.isOnlyUpcastTo(expectedCellValue), valueMatcher);
+        // [impl->dsn~match-values-without-java-type-checks~1]
         case NO_JAVA_TYPE_CHECK:
         default:
             return valueMatcher;

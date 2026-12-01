@@ -27,6 +27,7 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         this.statement = this.connection.createStatement();
     }
 
+    // [itest->dsn~compare-equal-result-sets~1]
     @Test
     void testMatchResultSet() throws SQLException {
         execute("CREATE TABLE SIMPLE_TABLE(COL1 VARCHAR(20), COL2 INTEGER, COL3 BOOLEAN, COL4 TIMESTAMP)");
@@ -40,6 +41,8 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         assertThat(actual, matchesResultSet(expected));
     }
 
+    // [itest->dsn~compare-equal-result-sets~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testColumnsCounterMismatch() throws SQLException {
         execute("CREATE TABLE COL_COUNT_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -74,6 +77,8 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         assertThat(description.toString(), equalTo(expectedDescription));
     }
 
+    // [itest->dsn~compare-equal-result-sets~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testRowCounterMismatch() throws SQLException {
         execute("CREATE TABLE ROW_COUNT_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -87,6 +92,8 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         assertMismatch(actual, expected, "ResultSet with <2> row(s)", "ResultSet with <1> row(s)");
     }
 
+    // [itest->dsn~compare-equal-result-sets~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testRowCounterMismatch2() throws SQLException {
         execute("CREATE TABLE ROW_COUNT_MORE_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -100,6 +107,8 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         assertMismatch(actual, expected, "ResultSet with <1> row(s)", "ResultSet with <2> row(s)");
     }
 
+    // [itest->dsn~compare-equal-result-sets~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testValueMismatch() throws SQLException {
         execute("CREATE TABLE VALUE_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -114,6 +123,8 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
                 "Integer field value <100> (column 2, row 2)");
     }
 
+    // [itest->dsn~compare-equal-result-sets~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDataTypeMismatch() throws SQLException {
         execute("CREATE TABLE DATA_TYPE_MISMATCH(COL1 VARCHAR(20), COL2 VARCHAR(20))");

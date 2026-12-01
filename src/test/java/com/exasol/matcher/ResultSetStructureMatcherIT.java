@@ -25,6 +25,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         this.statement = connection.createStatement();
     }
 
+    // [itest->dsn~build-and-match-ordered-rows~1]
+    // [itest->dsn~match-strict-cell-types~1]
     @Test
     void testMatchSimpleResultSet() {
         execute("CREATE TABLE SIMPLE(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -32,6 +34,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         assertThat(query("SELECT * FROM SIMPLE"), table().row("foo", 1).row("bar", 2).matches());
     }
 
+    // [itest->dsn~build-and-match-ordered-rows~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDetectTooManyRows() {
         execute("CREATE TABLE TO_MANY_ROWS(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -52,6 +56,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         assertThat("mismatch message", mismatchDescription.toString(), equalTo(actualMessage));
     }
 
+    // [itest->dsn~build-and-match-ordered-rows~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDetectTooFewRows() {
         execute("CREATE TABLE TO_FEW_ROWS(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -61,6 +67,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 "ResultSet with <2> rows and <2> columns");
     }
 
+    // [itest->dsn~match-strict-cell-types~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDetectCellValueMismatch() {
         execute("CREATE TABLE CELL_VALUE_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -70,6 +78,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                         + " where content deviates starting row <2>, column <1>: expected was (an instance of java.lang.String and a value equal to \"bar\") but  was \"error_here\"");
     }
 
+    // [itest->dsn~match-strict-cell-types~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDetectCellTypeMismatch() {
         execute("CREATE TABLE CELL_TYPE_MISMATCH(COL1 VARCHAR(20), COL2 DECIMAL(2,0))");
@@ -80,6 +90,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                         + "expected was (an instance of java.lang.Integer and a value equal to <1>) but <1> is a java.math.BigDecimal");
     }
 
+    // [itest->dsn~build-and-match-ordered-rows~1]
     @Test
     void testDetectColumnCountMismatchDuringRowDefinition() {
         final Builder table = table().row("foo");
@@ -87,6 +98,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         assertThat(error.getMessage(), equalTo("Error constructing expected row 2. Expected 1 columns, but got 2."));
     }
 
+    // [itest->dsn~build-and-match-ordered-rows~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDetectColumnCountMismatch() {
         execute("CREATE TABLE COLUMN_COUNT_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER, COL3 BOOLEAN)");
@@ -96,6 +109,9 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 "ResultSet with <2> rows and <3> columns");
     }
 
+    // [itest->dsn~build-and-match-ordered-rows~1]
+    // [itest->dsn~match-strict-cell-types~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDetectColumnTypeMismatch() {
         execute("CREATE TABLE COLUMN_TYPE_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER, COL3 BOOLEAN)");
@@ -106,17 +122,20 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 "ResultSet with <2> rows and <3> columns (VARCHAR, INTEGER, BOOLEAN)");
     }
 
+    // [itest->dsn~delegate-nested-cell-matching~1]
     @Test
     void testNestedDateMatcher() {
         assertThat(query("VALUES VARCHAR(CURRENT_DATE)"),
                 table().row(matchesPattern("\\d{4}-\\d{2}-\\d{2}")).matches());
     }
 
+    // [itest->dsn~delegate-nested-cell-matching~1]
     @Test
     void testNestedAnythingMatcher() {
         assertThat(query("VALUES VARCHAR(CURRENT_DATE)"), table().row(anything()).matches());
     }
 
+    // [itest->dsn~match-safe-numeric-upcasts~1]
     @Test
     void testDetectCellValueFuzzyMismatch() {
         execute("CREATE TABLE CELL_VALUE_FUZZY_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER)");
@@ -128,6 +147,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                         + " where content deviates starting row <2>, column <1>: expected was (type that can safely be cast to java.lang.String and a value equal to \"bar\") but  was \"error_here\"");
     }
 
+    // [itest->dsn~build-and-match-ordered-rows~1]
     @Test
     void testResultSetMatcherWithNoColumns() {
         execute("CREATE TABLE SIMPLE_TABLE_ONE_COLUMN(COL1 VARCHAR(20))");
@@ -135,6 +155,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         assertFalse(table().matches().matches(expected));
     }
 
+    // [itest->dsn~match-strict-cell-types~1]
+    // [itest->dsn~describe-ordered-deviation~1]
     @Test
     void testDetectFloatingPointMismatch() {
         execute("CREATE TABLE FLOAT_MISMATCH(COL1 FLOAT)");
@@ -145,6 +167,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                         + "expected was (an instance of java.lang.Double and a value equal to <3.1415926535899>) but  was <3.141592653589>");
     }
 
+    // [itest->dsn~match-strict-cell-types~1]
     @Test
     void testMatchWithDefaultTolerance() {
         execute("CREATE TABLE SIMPLE_FLOATS_WITH_DEFAULT_TOLERANCE(COL1 FLOAT)");
@@ -152,6 +175,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         assertThat(query("SELECT * FROM SIMPLE_FLOATS_WITH_DEFAULT_TOLERANCE"), table().row(2.71).row(3.14).matches());
     }
 
+    // [itest->dsn~match-cells-with-numeric-tolerance~1]
     @Test
     void testMatchWithToleranceValue() {
         execute("CREATE TABLE SIMPLE_FLOATS_WITH_TOLERANCE(COL1 FLOAT)");
@@ -163,6 +187,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 .matches());
     }
 
+    // [itest->dsn~match-cells-with-numeric-tolerance~1]
     @Test
     void testMatchWithToleranceUsingCellMatcher() {
         execute("CREATE TABLE SIMPLE_FLOATS_CELL_MATCHER(COL1 FLOAT)");
@@ -174,6 +199,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 .matches());
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
     @Test
     void testMatchInAnyOrder() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER(COL1 VARCHAR(10), COL2 INTEGER)");
@@ -184,6 +210,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 .row("first", 1).matchesInAnyOrder());
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
+    // [itest->dsn~delegate-nested-cell-matching~1]
     @Test
     void testMatchInAnyOrderWithNestedMatcher() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_NESTED(COL1 VARCHAR(10), COL2 INTEGER)");
@@ -194,6 +222,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 .row("first", 1).matchesInAnyOrder());
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
     @Test
     void testMatchInAnyOrderFailsBecauseTooManyRows() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_TOO_MANY_ROWS(COL1 VARCHAR(10), COL2 INTEGER)");
@@ -205,6 +234,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                         + " where row <1> was the first that did not match any expected row");
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
     @Test
     void testMatchInAnyOrderFailsBecauseTooFewRows() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_TOO_FEW_ROWS(COL1 VARCHAR(10), COL2 INTEGER)");
@@ -215,6 +245,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 "ResultSet with <2> rows and <2> columns");
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
     @Test
     void testMatchInAnyOrderFailsBecauseOfUnmatchedRow() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_UNMATCHED_ROW(COL1 VARCHAR(10), COL2 INTEGER)");
@@ -226,6 +257,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                         + " where row <3> was the first that did not match any expected row");
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
+    // [itest->dsn~delegate-nested-cell-matching~1]
     @Test
     void testMatchInAnyOrderFailsBecauseOfAmbiguousMatch() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_AMBIGUOUS(COL1 VARCHAR(10))");
@@ -238,6 +271,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                         + " Please narrow down the matching criteria to avoid ambiguity.");
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
+    // [itest->dsn~match-strict-cell-types~1]
     @Test
     void testMatchInAnyOrderFailsBecauseOfTypeMismatch() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_TYPE_MISMATCH(COL1 VARCHAR(10))");
@@ -248,6 +283,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
                 "ResultSet with <3> rows and <1> columns (VARCHAR)");
     }
 
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
+    // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testMatchInAnyOrderWithNestedMatcherWithTypeCheckMode() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_WITH_TYPE_CHECK_MODE(COL1 VARCHAR(10), COL2 INTEGER)");

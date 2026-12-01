@@ -30,6 +30,7 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
     }
 
     // This is a regression test for https://github.com/exasol/hamcrest-resultset-matcher/issues/44
+    // [itest->dsn~match-unordered-rows-exactly-once~1]
     @Test
     void testMatchingInAnyOrderAndExpectingThreeColumnsThrowsAssertionErrorWhenResultSetHasOnlyTwoColumns()
             throws SQLException {
@@ -50,6 +51,7 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
     }
 
     // This is a regression test for https://github.com/exasol/hamcrest-resultset-matcher/issues/44
+    // [itest->dsn~build-and-match-ordered-rows~1]
     @Test
     void testMatchingInStrictOrderAndExpectingThreeColumnsThrowsAssertionErrorWhenResultSetHasOnlyTwoColumns()
             throws SQLException {
