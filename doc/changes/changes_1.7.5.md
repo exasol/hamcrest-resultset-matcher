@@ -13,6 +13,8 @@ Added OpenFastTrace user requirements, architecture design, and coverage markers
 
 ### Test Dependency Updates
 
+* Added `com.exasol:bucketfs-java:5.0.1`
+* Added `commons-codec:commons-codec:1.23.0`
 * Updated `org.slf4j:slf4j-jdk14:2.0.19` to `2.0.20`
 
 ### Plugin Dependency Updates
