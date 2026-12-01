@@ -1,4 +1,4 @@
-# Matcher for SQL Result Sets 1.7.5, released 2026-11-30
+# Matcher for SQL Result Sets 1.7.5, released 2026-12-01
 
 Code name: Reverse Specs
 
@@ -6,9 +6,10 @@ Code name: Reverse Specs
 
 Added OpenFastTrace user requirements, architecture design, and coverage markers.
 
-## Features
+## Documentation
 
 * #71: Added OpenFastTrace requirements and architecture design documentation.
+
 ## Dependency Updates
 
 ### Test Dependency Updates

@@ -12,7 +12,7 @@
 **And** records the first mismatch
 
 Covers:
-- scn~equal-result-sets-match~1
+- `scn~equal-result-sets-match~1`
 
 Needs: impl, itest
 
@@ -26,7 +26,7 @@ Needs: impl, itest
 **Then** the matcher validates metadata and each expected row in definition order
 
 Covers:
-- scn~expected-table-matches-ordered-results~1
+- `scn~expected-table-matches-ordered-results~1`
 
 Needs: impl, itest
 
@@ -38,7 +38,7 @@ Needs: impl, itest
 **Then** the matcher reports the row, column, expected value, and actual value when available
 
 Covers:
-- scn~ordered-mismatch-reports-deviation~1
+- `scn~ordered-mismatch-reports-deviation~1`
 
 Needs: impl, itest
 
@@ -51,7 +51,7 @@ Needs: impl, itest
 **And** rejects unmatched or ambiguous rows
 
 Covers:
-- scn~unordered-rows-match-exactly-once~1
+- `scn~unordered-rows-match-exactly-once~1`
 
 Needs: impl, itest
 
@@ -65,7 +65,7 @@ Needs: impl, itest
 **Then** it combines an exact Java-type check with value matching
 
 Covers:
-- scn~strict-cell-matching-matches-equal-types~1
+- `scn~strict-cell-matching-matches-equal-types~1`
 
 Needs: impl, itest
 
@@ -77,7 +77,7 @@ Needs: impl, itest
 **Then** it uses fuzzy value matching without an additional Java-type matcher
 
 Covers:
-- scn~type-independent-cell-matching-matches-compatible-values~1
+- `scn~type-independent-cell-matching-matches-compatible-values~1`
 
 Needs: impl, utest, itest
 
@@ -89,7 +89,7 @@ Needs: impl, utest, itest
 **Then** it combines value matching with numeric widening validation
 
 Covers:
-- scn~upcast-only-cell-matching-matches-safe-upcasts~1
+- `scn~upcast-only-cell-matching-matches-safe-upcasts~1`
 
 Needs: impl, utest, itest
 
@@ -101,7 +101,7 @@ Needs: impl, utest, itest
 **Then** it uses the supplied matcher directly
 
 Covers:
-- scn~custom-value-matchers-match-cells~1
+- `scn~custom-value-matchers-match-cells~1`
 
 Needs: impl, itest
 
@@ -113,7 +113,7 @@ Needs: impl, itest
 **Then** it creates a tolerance-aware value matcher
 
 Covers:
-- scn~custom-value-matchers-match-cells~1
+- `scn~custom-value-matchers-match-cells~1`
 
 Needs: impl, itest
 
@@ -126,7 +126,7 @@ Needs: impl, itest
 **Then** it uses the calendar-aware JDBC getter
 
 Covers:
-- scn~calendar-decodes-temporal-values~1
+- `scn~calendar-decodes-temporal-values~1`
 
 Needs: impl, itest
 
@@ -138,10 +138,8 @@ Needs: impl, itest
 **When** the structure matcher reads the cell
 **Then** it keeps the JDBC value and logs a calendar warning
 
-Status: draft
-
 Covers:
-- scn~default-calendar-decodes-temporal-values~1
+- `scn~default-calendar-decodes-temporal-values~1`
 
 Needs: impl, itest
 
@@ -152,9 +150,7 @@ Needs: impl, itest
 **When** the cell matcher renders the value
 **Then** it renders the value in UTC
 
-Status: draft
-
 Covers:
-- scn~temporal-mismatch-values-use-utc~1
+- `scn~temporal-mismatch-values-use-utc~1`
 
 Needs: impl, utest

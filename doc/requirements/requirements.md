@@ -58,7 +58,7 @@ Needs: req
 `ResultSetMatcher` compares column count, JDBC column types, row count, and cell values of two result sets in row order, and reports the first mismatch.
 
 Covers:
-- feat~compare-result-sets~1
+- `feat~compare-result-sets~1`
 
 Needs: scn
 
@@ -68,7 +68,7 @@ Needs: scn
 `ResultSetStructureMatcher` lets a test author define expected rows and optionally expected JDBC column type names.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -78,7 +78,7 @@ Needs: scn
 The table matcher matches expected rows in definition order, including their cell values and, when specified, column type names.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -88,7 +88,7 @@ Needs: scn
 The table matcher matches every expected row exactly once without requiring row order and reports ambiguous row matches.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -98,7 +98,7 @@ Needs: scn
 The table matcher matches a cell only when its value and Java type equal the expected value and type in strict mode.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -108,7 +108,7 @@ Needs: scn
 The table matcher matches compatible cell values without comparing their Java types in no-Java-type-check mode.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -118,7 +118,7 @@ Needs: scn
 The table matcher matches a numeric cell when its Java type safely upcasts to the expected Java type in upcast-only mode.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -128,7 +128,7 @@ Needs: scn
 The table matcher accepts nested Hamcrest matchers and numeric tolerances for expected cells.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -138,7 +138,7 @@ Needs: scn
 The table matcher accepts a caller-provided calendar or a UTC calendar for JDBC `DATE` and `TIMESTAMP` values.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -148,7 +148,7 @@ Needs: scn
 The table matcher reads JDBC `DATE` and `TIMESTAMP` values with the JDBC driver's default calendar when no calendar is configured.
 
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -157,10 +157,8 @@ Needs: scn
 
 The table matcher renders JDBC date and timestamp values in UTC in mismatch descriptions.
 
-Status: draft
-
 Covers:
-- feat~match-java-tables~1
+- `feat~match-java-tables~1`
 
 Needs: scn
 
@@ -174,7 +172,7 @@ Needs: scn
 **Then** the assertion matches
 
 Covers:
-- req~compare-result-set-content~1
+- `req~compare-result-set-content~1`
 
 Needs: dsn
 
@@ -187,8 +185,8 @@ Needs: dsn
 **Then** the assertion matches
 
 Covers:
-- req~define-expected-table~1
-- req~match-expected-rows-in-order~1
+- `req~define-expected-table~1`
+- `req~match-expected-rows-in-order~1`
 
 Needs: dsn
 
@@ -200,7 +198,7 @@ Needs: dsn
 **Then** the mismatch description identifies the deviation
 
 Covers:
-- req~match-expected-rows-in-order~1
+- `req~match-expected-rows-in-order~1`
 
 Needs: dsn
 
@@ -212,7 +210,7 @@ Needs: dsn
 **Then** the assertion matches when every expected row has exactly one result-row match
 
 Covers:
-- req~match-expected-rows-in-any-order~1
+- `req~match-expected-rows-in-any-order~1`
 
 Needs: dsn
 
@@ -225,7 +223,7 @@ Needs: dsn
 **Then** the assertion matches
 
 Covers:
-- req~match-cells-with-exact-java-types~1
+- `req~match-cells-with-exact-java-types~1`
 
 Needs: dsn
 
@@ -238,7 +236,7 @@ Needs: dsn
 **Then** the assertion matches
 
 Covers:
-- req~match-cells-without-java-type-checks~1
+- `req~match-cells-without-java-type-checks~1`
 
 Needs: dsn
 
@@ -251,7 +249,7 @@ Needs: dsn
 **Then** the assertion matches
 
 Covers:
-- req~match-cells-with-safe-upcasts~1
+- `req~match-cells-with-safe-upcasts~1`
 
 Needs: dsn
 
@@ -263,7 +261,7 @@ Needs: dsn
 **Then** the assertion matches
 
 Covers:
-- req~match-cells-with-custom-value-matchers~1
+- `req~match-cells-with-custom-value-matchers~1`
 
 Needs: dsn
 
@@ -276,7 +274,7 @@ Needs: dsn
 **Then** the matcher uses the configured calendar
 
 Covers:
-- req~decode-temporal-values-with-calendar~1
+- `req~decode-temporal-values-with-calendar~1`
 
 Needs: dsn
 
@@ -289,7 +287,7 @@ Needs: dsn
 **Then** the matcher uses the JDBC driver's default calendar
 
 Covers:
-- req~decode-temporal-values-without-configured-calendar~1
+- `req~decode-temporal-values-without-configured-calendar~1`
 
 Needs: dsn
 
@@ -301,6 +299,6 @@ Needs: dsn
 **Then** the temporal values use UTC notation
 
 Covers:
-- req~render-temporal-mismatches-in-utc~1
+- `req~render-temporal-mismatches-in-utc~1`
 
 Needs: dsn

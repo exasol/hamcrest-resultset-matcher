@@ -7,8 +7,6 @@
 
 The published library uses Java 11 bytecode and Java 11 APIs.
 
-Status: draft
-
 Needs: dsn
 
 ### Java 11-Compatible Build
@@ -16,9 +14,7 @@ Needs: dsn
 
 The Maven compiler and Javadoc plugins use release 11 while the primary build runs on Java 21.
 
-Status: draft
-
 Covers:
-- constr~java-11-library-compatibility~1
+- `constr~java-11-library-compatibility~1`
 
-Needs: bld, utest
+Needs: utest
