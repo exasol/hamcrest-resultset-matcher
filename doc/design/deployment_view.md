@@ -17,7 +17,7 @@ node "Java Test Process" {
   component "Hamcrest ResultSet Matcher"
   component "JDBC Driver"
   
-  "Hamcrest ResultSet Matcher" -r-> "JDBC Driver""
+  "Hamcrest ResultSet Matcher" -r-> "JDBC Driver"
 }
 database "Database"
 "JDBC Driver" -r-> "Database"
