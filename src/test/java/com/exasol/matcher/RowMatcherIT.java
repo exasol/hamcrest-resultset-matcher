@@ -15,12 +15,12 @@ import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * This integration test runs row matching tests against the Apache Derby database.
+ * This integration test runs row matching tests against the H2 database.
  */
 class RowMatcherIT extends AbstractResultSetMatcherTest {
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
+        final Connection connection = DriverManager.getConnection("jdbc:h2:mem:" + java.util.UUID.randomUUID());
         this.statement = connection.createStatement();
     }
 
