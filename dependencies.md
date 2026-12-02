@@ -11,8 +11,7 @@
 
 | Dependency                                      | License                          |
 | ----------------------------------------------- | -------------------------------- |
-| [JUnit Jupiter Engine][2]                       | [Eclipse Public License v2.0][3] |
-| [JUnit Jupiter Params][2]                       | [Eclipse Public License v2.0][3] |
+| [JUnit Jupiter (Aggregator)][2]                 | [Eclipse Public License v2.0][3] |
 | [H2 Database Engine][4]                         | [MPL 2.0][5]; [EPL 1.0][6]       |
 | [Test containers for Exasol on Docker][7]       | [MIT License][8]                 |
 | [BucketFS Java][9]                              | [MIT License][10]                |
