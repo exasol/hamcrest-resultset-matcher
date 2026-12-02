@@ -76,9 +76,12 @@ class CellValueMatcherIT extends AbstractCellValueMatcherTest {
     void testFuzzyMismatchVarcharToInt() {
         final AssertionError assertionError = assertTypeFuzzyMismatch("VARCHAR(5)", "'test'",
                 FuzzyCellMatcher.fuzzilyEqualTo(12));
-        assertThat(assertionError.getMessage(), equalTo("\nExpected: ResultSet with <1> rows and <1> columns\n     "
-                + "but: ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: "
-                + "expected was a value equal to <12> but  was \"test\""));
+        assertThat(assertionError.getMessage(), equalTo("""
+
+                Expected: ResultSet with <1> rows and <1> columns
+                     \
+                but: ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: \
+                expected was a value equal to <12> but  was "test\""""));
     }
 
     // [itest->dsn~match-safe-numeric-upcasts~1]
