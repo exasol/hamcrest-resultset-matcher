@@ -16,8 +16,9 @@ import com.exasol.matcher.AbstractResultSetMatcherTest;
 
 @Testcontainers
 class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
+    @SuppressWarnings("resource") // Container will beclosed by @Container
     @Container
-    private static final ExasolContainer<? extends ExasolContainer<?>> EXASOL = new ExasolContainer<>().withReuse(true)
+    private static final ExasolContainer EXASOL = new ExasolContainer().withReuse(true)
             .withRequiredServices();
 
     @BeforeAll
