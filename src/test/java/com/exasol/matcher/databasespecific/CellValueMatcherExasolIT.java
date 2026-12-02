@@ -14,8 +14,9 @@ import com.exasol.matcher.AbstractCellValueMatcherTest;
 @Testcontainers
 class CellValueMatcherExasolIT extends AbstractCellValueMatcherTest {
 
+    @SuppressWarnings("resource") // Container will beclosed by @Container
     @Container
-    private static final ExasolContainer<? extends ExasolContainer<?>> EXASOL = new ExasolContainer<>().withReuse(true)
+    private static final ExasolContainer EXASOL = new ExasolContainer().withReuse(true)
             .withRequiredServices();
 
     @BeforeAll

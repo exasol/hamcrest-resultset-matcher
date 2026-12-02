@@ -10,5 +10,8 @@ This release restores Java 17 compatibility after the previous release was built
 
 ### Test Dependency Updates
 
-* Added `com.h2database:h2:2.4.240`
+* Updated `com.exasol:exasol-testcontainers:8.0.2` to `9.0.0`
+* Added `com.h2database:h2:2.5.252`
 * Removed `org.apache.derby:derby:10.17.1.0`
+* Updated `org.junit.jupiter:junit-jupiter-engine:5.14.4` to `6.1.3`
+* Updated `org.junit.jupiter:junit-jupiter-params:5.14.4` to `6.1.3`
