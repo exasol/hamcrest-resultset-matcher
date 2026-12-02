@@ -28,7 +28,9 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: "temurin"
-          java-version: '21'
+          java-version: |-
+            17
+            21
           cache: "maven"
           server-id: ossindex
           server-username-env-var: OSSINDEX_USERNAME

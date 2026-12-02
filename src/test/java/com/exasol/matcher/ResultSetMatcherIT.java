@@ -6,11 +6,8 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
+import java.util.UUID;
 
 import org.hamcrest.Description;
 import org.hamcrest.StringDescription;
@@ -18,12 +15,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.opentest4j.MultipleFailuresError;
 
+// Each comparison needs two statements: executing a second query on a statement closes its first result set.
 class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
     private Connection connection;
 
     @BeforeEach
     void beforeEach() throws SQLException {
-        this.connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
+        this.connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
         this.statement = this.connection.createStatement();
     }
 
@@ -35,7 +33,6 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
                 + "('foo', 1, true, '2020-01-01 23:03:20'), " //
                 + "('bar', 2, false, '1960-01-01 23:03:20')");
         final ResultSet expected = query("SELECT * FROM SIMPLE_TABLE");
-        // Derby doesn't support two opened result sets on one statement, so we create one more statement.
         final Statement statement2 = this.connection.createStatement();
         final ResultSet actual = statement2.executeQuery("SELECT * FROM SIMPLE_TABLE");
         assertThat(actual, matchesResultSet(expected));
@@ -50,7 +47,6 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE COL_COUNT_MISMATCH_2(COL1 VARCHAR(20))");
         execute("INSERT INTO COL_COUNT_MISMATCH_2 VALUES ('foo'), ('bar')");
         final ResultSet expected = query("SELECT * FROM COL_COUNT_MISMATCH");
-        // Derby doesn't support two opened result sets on one statement, so we create one more statement.
         final Statement statement2 = this.connection.createStatement();
         final ResultSet actual = statement2.executeQuery("SELECT * FROM COL_COUNT_MISMATCH_2");
         assertMismatch(actual, expected, "ResultSet with <2> column(s)", "ResultSet with <1> column(s)");
@@ -86,7 +82,6 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE ROW_COUNT_MISMATCH_2(COL1 VARCHAR(20), COL2 INTEGER)");
         execute("INSERT INTO ROW_COUNT_MISMATCH_2 VALUES ('foo', 1)");
         final ResultSet expected = query("SELECT * FROM ROW_COUNT_MISMATCH");
-        // Derby doesn't support two opened result sets on one statement, so we create one more statement.
         final Statement statement2 = this.connection.createStatement();
         final ResultSet actual = statement2.executeQuery("SELECT * FROM ROW_COUNT_MISMATCH_2");
         assertMismatch(actual, expected, "ResultSet with <2> row(s)", "ResultSet with <1> row(s)");
@@ -101,7 +96,6 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE ROW_COUNT_MORE_MISMATCH_2(COL1 VARCHAR(20), COL2 INTEGER)");
         execute("INSERT INTO ROW_COUNT_MORE_MISMATCH_2 VALUES ('foo', 1), ('bar', 2)");
         final ResultSet expected = query("SELECT * FROM ROW_COUNT_MORE_MISMATCH");
-        // Derby doesn't support two opened result sets on one statement, so we create one more statement.
         final Statement statement2 = this.connection.createStatement();
         final ResultSet actual = statement2.executeQuery("SELECT * FROM ROW_COUNT_MORE_MISMATCH_2");
         assertMismatch(actual, expected, "ResultSet with <1> row(s)", "ResultSet with <2> row(s)");
@@ -116,7 +110,6 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE VALUE_MISMATCH_2(COL1 VARCHAR(20), COL2 INTEGER)");
         execute("INSERT INTO VALUE_MISMATCH_2 VALUES ('foo', 1), ('bar', 100)");
         final ResultSet expected = query("SELECT * FROM VALUE_MISMATCH");
-        // Derby doesn't support two opened result sets on one statement, so we create one more statement.
         final Statement statement2 = this.connection.createStatement();
         final ResultSet actual = statement2.executeQuery("SELECT * FROM VALUE_MISMATCH_2");
         assertMismatch(actual, expected, "Integer field value <2> (column 2, row 2)",
@@ -132,7 +125,6 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE DATA_TYPE_MISMATCH_2(COL1 VARCHAR(20), COL2 INTEGER)");
         execute("INSERT INTO DATA_TYPE_MISMATCH_2 VALUES ('foo', 1), ('bar', 2)");
         final ResultSet expected = query("SELECT * FROM DATA_TYPE_MISMATCH");
-        // Derby doesn't support two opened result sets on one statement, so we create one more statement.
         final Statement statement2 = this.connection.createStatement();
         final ResultSet actual = statement2.executeQuery("SELECT * FROM DATA_TYPE_MISMATCH_2");
         assertMismatch(actual, expected, "Column <2> with JDBC Data Type 12", "Column <2> with JDBC Data Type 4");

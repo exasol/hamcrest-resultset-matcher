@@ -34,3 +34,4 @@ pom.xml.versionsBackup
 *.md.html
 *.flattened-pom.xml
 .codex/
+.serena/
