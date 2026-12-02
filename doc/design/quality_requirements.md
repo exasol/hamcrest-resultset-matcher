@@ -6,7 +6,7 @@ The Maven compiler enables lint warnings as errors and compiles production code 
 
 ## Test Quality
 
-JUnit 5 integration tests run against Apache Derby and Exasol test containers. Unit tests cover cell-matcher behavior.
+JUnit 5 integration tests run against H2 and Exasol test containers. Unit tests cover cell-matcher behavior.
 
 ## Static Analysis and Security Gates
 
