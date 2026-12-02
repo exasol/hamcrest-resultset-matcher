@@ -2,17 +2,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <artifactId>hamcrest-resultset-matcher</artifactId>
-    <version>1.7.5</version>
+    <version>1.7.6</version>
     <name>Matcher for SQL Result Sets</name>
     <description>This project provides hamcrest matcher that compares java.sql.ResultSet objects.</description>
     <url>https://github.com/exasol/hamcrest-resultset-matcher/</url>
     <properties>
-        <!-- Compile Java 11-compatible bytecode and run the primary test suite on Java 21. -->
-        <java.version>21</java.version>
-        <maven.compiler.release>11</maven.compiler.release>
-        <!-- Analyze against the minimum supported Java version, independent of the scanner JVM. -->
-        <sonar.java.source>${maven.compiler.release}</sonar.java.source>
-        <!-- Don't update to 6 as tests still run with Java 11 -->
+        <java.version>17</java.version>
         <junit.version>5.14.4</junit.version>
     </properties>
     <dependencies>
@@ -105,7 +100,7 @@
     <parent>
         <artifactId>hamcrest-resultset-matcher-generated-parent</artifactId>
         <groupId>com.exasol</groupId>
-        <version>1.7.5</version>
+        <version>1.7.6</version>
         <relativePath>pk_generated_parent.pom</relativePath>
     </parent>
 </project>
