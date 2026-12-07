@@ -28,16 +28,16 @@
 | [Apache Maven Compiler Plugin][20]                      | [Apache-2.0][14]                               |
 | [Apache Maven Enforcer Plugin][21]                      | [Apache-2.0][14]                               |
 | [Maven Flatten Plugin][22]                              | [Apache Software License][14]                  |
-| [org.sonatype.ossindex.maven:ossindex-maven-plugin][23] | [ASL2][24]                                     |
-| [Maven Surefire Plugin][25]                             | [Apache-2.0][14]                               |
-| [Project Keeper Maven plugin][26]                       | [The MIT License][27]                          |
+| [Project Keeper Maven plugin][23]                       | [The MIT License][24]                          |
+| [org.sonatype.ossindex.maven:ossindex-maven-plugin][25] | [ASL2][26]                                     |
+| [Maven Surefire Plugin][27]                             | [Apache-2.0][14]                               |
 | [Versions Maven Plugin][28]                             | [Apache License, Version 2.0][14]              |
 | [duplicate-finder-maven-plugin Maven Mojo][29]          | [Apache License 2.0][30]                       |
 | [Apache Maven Artifact Plugin][31]                      | [Apache-2.0][14]                               |
 | [Apache Maven Deploy Plugin][32]                        | [Apache-2.0][14]                               |
 | [Apache Maven Source Plugin][33]                        | [Apache-2.0][14]                               |
 | [Apache Maven Javadoc Plugin][34]                       | [Apache-2.0][14]                               |
-| [spdx-maven-plugin Maven Plugin][35]                    | [The Apache Software License, Version 2.0][24] |
+| [spdx-maven-plugin Maven Plugin][35]                    | [The Apache Software License, Version 2.0][26] |
 | [Build Helper Maven Plugin][36]                         | [The MIT License][37]                          |
 | [Apache Maven GPG Plugin][38]                           | [Apache-2.0][14]                               |
 | [Central Publishing Maven Plugin][39]                   | [The Apache License, Version 2.0][14]          |
@@ -73,11 +73,11 @@
 [20]: https://maven.apache.org/plugins/maven-compiler-plugin/
 [21]: https://maven.apache.org/enforcer/maven-enforcer-plugin/
 [22]: https://www.mojohaus.org/flatten-maven-plugin/
-[23]: https://sonatype.github.io/ossindex-maven/maven-plugin/
-[24]: http://www.apache.org/licenses/LICENSE-2.0.txt
-[25]: https://maven.apache.org/surefire/maven-surefire-plugin/
-[26]: https://github.com/exasol/project-keeper/
-[27]: https://github.com/exasol/project-keeper/blob/main/LICENSE
+[23]: https://github.com/exasol/project-keeper/
+[24]: https://github.com/exasol/project-keeper/blob/main/LICENSE
+[25]: https://sonatype.github.io/ossindex-maven/maven-plugin/
+[26]: http://www.apache.org/licenses/LICENSE-2.0.txt
+[27]: https://maven.apache.org/surefire/maven-surefire-plugin/
 [28]: https://www.mojohaus.org/versions/versions-maven-plugin/
 [29]: https://basepom.github.io/duplicate-finder-maven-plugin
 [30]: http://www.apache.org/licenses/LICENSE-2.0.html
