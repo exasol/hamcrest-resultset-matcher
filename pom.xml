@@ -30,7 +30,7 @@
         <dependency>
             <groupId>com.exasol</groupId>
             <artifactId>exasol-testcontainers</artifactId>
-            <version>9.0.0</version>
+            <version>9.0.1</version>
             <scope>test</scope>
         </dependency>
         <dependency>
