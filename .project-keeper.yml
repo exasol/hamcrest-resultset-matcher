@@ -7,5 +7,5 @@ sources:
 build:
   exasolDbVersions:
     - "2026.1.2" # Latest
-    - "2025.1.16" # Newest LTS
+    - "2025.1.17" # Newest LTS
 
