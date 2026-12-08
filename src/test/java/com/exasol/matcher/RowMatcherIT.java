@@ -15,15 +15,19 @@ import org.junit.jupiter.api.*;
  * This integration test runs row matching tests against the H2 database.
  */
 class RowMatcherIT extends AbstractResultSetMatcherTest {
+    private Connection connection;
+
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
-        this.statement = connection.createStatement();
+        this.connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
+        this.statement = this.connection.createStatement();
     }
 
     @AfterEach
-    void afterEach() {
-        execute("DROP TABLE T");
+    void afterEach() throws SQLException {
+        if (this.connection != null) {
+            this.connection.close();
+        }
     }
 
     // This is a regression test for https://github.com/exasol/hamcrest-resultset-matcher/issues/44

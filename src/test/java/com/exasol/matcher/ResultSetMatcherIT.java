@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import org.hamcrest.Description;
 import org.hamcrest.StringDescription;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.opentest4j.MultipleFailuresError;
@@ -23,6 +24,13 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
     void beforeEach() throws SQLException {
         this.connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
         this.statement = this.connection.createStatement();
+    }
+
+    @AfterEach
+    void afterEach() throws SQLException {
+        if (this.connection != null) {
+            this.connection.close();
+        }
     }
 
     // [itest->dsn~compare-equal-result-sets~1]

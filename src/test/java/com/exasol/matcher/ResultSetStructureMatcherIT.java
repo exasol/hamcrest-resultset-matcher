@@ -11,16 +11,26 @@ import java.sql.*;
 import java.util.UUID;
 
 import org.hamcrest.*;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.exasol.matcher.ResultSetStructureMatcher.Builder;
 
 class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
+    private Connection connection;
+
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
-        this.statement = connection.createStatement();
+        this.connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
+        this.statement = this.connection.createStatement();
+    }
+
+    @AfterEach
+    void afterEach() throws SQLException {
+        if (this.connection != null) {
+            this.connection.close();
+        }
     }
 
     // [itest->dsn~build-and-match-ordered-rows~1]
