@@ -11,9 +11,7 @@ import java.sql.*;
 import java.util.UUID;
 
 import org.hamcrest.*;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import com.exasol.matcher.ResultSetStructureMatcher.Builder;
 
@@ -125,8 +123,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE COLUMN_TYPE_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER, COL3 BOOLEAN)");
         execute("INSERT INTO COLUMN_TYPE_MISMATCH VALUES ('foo', 1, true), ('bar', 2, false)");
         assertQueryResultNotMatched("SELECT * FROM COLUMN_TYPE_MISMATCH",
-                table("VARCHAR", "INTEGER", "DATE").row("foo", 1, true).row("bar", 2, false).matches(),
-                "ResultSet with <2> rows and <3> columns (VARCHAR, INTEGER, DATE)",
+                table("CHARACTER VARYING", "INTEGER", "DATE").row("foo", 1, true).row("bar", 2, false).matches(),
+                "ResultSet with <2> rows and <3> columns (CHARACTER VARYING, INTEGER, DATE)",
                 "ResultSet with <2> rows and <3> columns (CHARACTER VARYING, INTEGER, BOOLEAN)");
     }
 
