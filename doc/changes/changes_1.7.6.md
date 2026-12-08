@@ -1,4 +1,4 @@
-# Matcher for SQL Result Sets 1.7.6, released 2026-12-07
+# Matcher for SQL Result Sets 1.7.6, released 2026-12-08
 
 Code name: Java 17 Compatibility
 
