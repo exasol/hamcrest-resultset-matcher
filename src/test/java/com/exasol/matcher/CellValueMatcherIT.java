@@ -5,22 +5,27 @@ import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.equalTo;
 
 import java.sql.*;
+import java.util.UUID;
 
 import org.junit.jupiter.api.*;
 
 /**
- * This integration test runs cell content matching tests against the Apache Derby database.
+ * This integration test runs cell content matching tests against the H2 database.
  */
 class CellValueMatcherIT extends AbstractCellValueMatcherTest {
+    private Connection connection;
+
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
-        this.statement = connection.createStatement();
+        this.connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
+        this.statement = this.connection.createStatement();
     }
 
     @AfterEach
-    void afterEach() {
-        execute("DROP TABLE T");
+    void afterEach() throws SQLException {
+        if (this.connection != null) {
+            this.connection.close();
+        }
     }
 
     @Override
@@ -75,9 +80,12 @@ class CellValueMatcherIT extends AbstractCellValueMatcherTest {
     void testFuzzyMismatchVarcharToInt() {
         final AssertionError assertionError = assertTypeFuzzyMismatch("VARCHAR(5)", "'test'",
                 FuzzyCellMatcher.fuzzilyEqualTo(12));
-        assertThat(assertionError.getMessage(), equalTo("\nExpected: ResultSet with <1> rows and <1> columns\n     "
-                + "but: ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: "
-                + "expected was a value equal to <12> but  was \"test\""));
+        assertThat(assertionError.getMessage(), equalTo("""
+
+                Expected: ResultSet with <1> rows and <1> columns
+                     \
+                but: ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: \
+                expected was a value equal to <12> but  was "test\""""));
     }
 
     // [itest->dsn~match-safe-numeric-upcasts~1]

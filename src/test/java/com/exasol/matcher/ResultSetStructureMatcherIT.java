@@ -8,21 +8,27 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.sql.*;
+import java.util.UUID;
 
 import org.hamcrest.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import com.exasol.matcher.ResultSetStructureMatcher.Builder;
 
-// Derby does not support SELECT FROM VALUES, so we have to create actual tables and insert values into them in the
-// test preparation. Don't try to rewrite this with SELECT FROM VALUES.
-
 class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
+    private Connection connection;
+
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
-        this.statement = connection.createStatement();
+        this.connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
+        this.statement = this.connection.createStatement();
+    }
+
+    @AfterEach
+    void afterEach() throws SQLException {
+        if (this.connection != null) {
+            this.connection.close();
+        }
     }
 
     // [itest->dsn~build-and-match-ordered-rows~1]
@@ -117,22 +123,22 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE COLUMN_TYPE_MISMATCH(COL1 VARCHAR(20), COL2 INTEGER, COL3 BOOLEAN)");
         execute("INSERT INTO COLUMN_TYPE_MISMATCH VALUES ('foo', 1, true), ('bar', 2, false)");
         assertQueryResultNotMatched("SELECT * FROM COLUMN_TYPE_MISMATCH",
-                table("VARCHAR", "INTEGER", "DATE").row("foo", 1, true).row("bar", 2, false).matches(),
-                "ResultSet with <2> rows and <3> columns (VARCHAR, INTEGER, DATE)",
-                "ResultSet with <2> rows and <3> columns (VARCHAR, INTEGER, BOOLEAN)");
+                table("CHARACTER VARYING", "INTEGER", "DATE").row("foo", 1, true).row("bar", 2, false).matches(),
+                "ResultSet with <2> rows and <3> columns (CHARACTER VARYING, INTEGER, DATE)",
+                "ResultSet with <2> rows and <3> columns (CHARACTER VARYING, INTEGER, BOOLEAN)");
     }
 
     // [itest->dsn~delegate-nested-cell-matching~1]
     @Test
     void testNestedDateMatcher() {
-        assertThat(query("VALUES VARCHAR(CURRENT_DATE)"),
+        assertThat(query("VALUES CAST(CURRENT_DATE AS VARCHAR)"),
                 table().row(matchesPattern("\\d{4}-\\d{2}-\\d{2}")).matches());
     }
 
     // [itest->dsn~delegate-nested-cell-matching~1]
     @Test
     void testNestedAnythingMatcher() {
-        assertThat(query("VALUES VARCHAR(CURRENT_DATE)"), table().row(anything()).matches());
+        assertThat(query("VALUES CAST(CURRENT_DATE AS VARCHAR)"), table().row(anything()).matches());
     }
 
     // [itest->dsn~match-safe-numeric-upcasts~1]
@@ -280,7 +286,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         assertQueryResultNotMatched("SELECT * FROM IN_ANY_ORDER_MATCHER_TYPE_MISMATCH", //
                 table("CHAR(10)").row("Toe").row("Tac").row(matchesPattern("Tic")).matchesInAnyOrder(),
                 "ResultSet with <3> rows and <1> columns (CHAR(10))", //
-                "ResultSet with <3> rows and <1> columns (VARCHAR)");
+                "ResultSet with <3> rows and <1> columns (CHARACTER VARYING)");
     }
 
     // [itest->dsn~match-unordered-rows-exactly-once~1]

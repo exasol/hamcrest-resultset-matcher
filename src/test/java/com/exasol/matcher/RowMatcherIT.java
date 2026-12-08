@@ -1,32 +1,33 @@
 package com.exasol.matcher;
 
-import org.hamcrest.Matcher;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.startsWith;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.sql.*;
+import java.util.UUID;
+
+import org.hamcrest.Matcher;
+import org.junit.jupiter.api.*;
 
 /**
- * This integration test runs row matching tests against the Apache Derby database.
+ * This integration test runs row matching tests against the H2 database.
  */
 class RowMatcherIT extends AbstractResultSetMatcherTest {
+    private Connection connection;
+
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
-        this.statement = connection.createStatement();
+        this.connection = DriverManager.getConnection("jdbc:h2:mem:" + UUID.randomUUID());
+        this.statement = this.connection.createStatement();
     }
 
     @AfterEach
-    void afterEach() {
-        execute("DROP TABLE T");
+    void afterEach() throws SQLException {
+        if (this.connection != null) {
+            this.connection.close();
+        }
     }
 
     // This is a regression test for https://github.com/exasol/hamcrest-resultset-matcher/issues/44
@@ -41,7 +42,7 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
                 .row(1, "a", 1) //
                 .row(greaterThan(0), "b", 3) //
                 .matchesInAnyOrder();
-        try(final ResultSet result = query("SELECT * FROM T")) {
+        try (final ResultSet result = query("SELECT * FROM T")) {
             final AssertionError error = assertThrows(AssertionError.class,
                     () -> anyOrderMatcher.matches(result));
             assertThat(error.getMessage(), startsWith("Row expectation definition 1 tries to validate the value of row 1, "

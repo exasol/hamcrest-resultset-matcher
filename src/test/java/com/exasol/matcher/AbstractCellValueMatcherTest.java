@@ -17,7 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  * <p>
  * The reason for this class being an abstract test is, that some behavior can only be reproduced using certain
  * databases, since different databases use different JDBC return types. For that reason it is important to test the
- * implementation for different databases. The {@code CellValueMatcherIT} is an integration test using the derby JDBC
+ * implementation for different databases. The {@code CellValueMatcherIT} is an integration test using the H2 JDBC
  * connector. The {@link com.exasol.matcher.databasespecific} package contains the database specific integration tests.
  * </p>
  */
